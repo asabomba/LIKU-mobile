@@ -1,0 +1,32 @@
+name: Build LIKU APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pobierz kod
+        uses: actions/checkout@v4
+
+      - name: Zainstaluj Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Zbuduj APK
+        uses: android-actions/setup-android@v3
+
+      - name: Zbuduj aplikację
+        run: gradle :app:assembleDebug
+
+      - name: Zapisz APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: LIKU-APK
+          path: app/build/outputs/apk/debug/*.apk
